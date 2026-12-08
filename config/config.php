@@ -1,8 +1,11 @@
 <?php
 // config/config.php
+
 $env = parse_ini_file(__DIR__ . '/../.env');
+
 define('API_BASE', 'https://api.animedoc.cloud/api/v2/anime/');
-define('API_KEY', 'ad_live_t9y5_0inpkyY5MNwdbVfxAimsQ0kjJRJXnSOJ-lNnHg');
+
+define('API_KEY', $env['ANIMEDOC_API_KEY'] ?? '');
 
 function apiRequest($endpoint, $params = [], $method = 'GET')
 {

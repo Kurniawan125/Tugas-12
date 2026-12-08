@@ -1,1 +1,5 @@
-/vendor
+# API Key
+.env
+
+# Composer
+/vendor/

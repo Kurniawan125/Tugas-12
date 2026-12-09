@@ -6,6 +6,7 @@ class FileTypeTest extends TestCase
 {
     private $projectFiles = [
         'index.php',
+        'profil.php',
     ];
 
     // a. File exist

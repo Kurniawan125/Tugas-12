@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+
   pull_request:
     branches:
       - main
@@ -15,19 +16,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Mengambil kode dari repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # Mengatur versi PHP
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.5'
           extensions: curl, json
           coverage: none
 
+      # Memeriksa versi PHP dan Composer
+      - name: Check PHP and Composer
+        run: |
+          php -v
+          composer --version
+
+      # Menginstal dependency
       - name: Install Dependencies
         run: composer install --no-interaction --prefer-dist
 
+      # Menjalankan pengujian PHPUnit
       - name: Run PHPUnit Tests
         env:
           ANIMEDOC_API_KEY: ${{ secrets.ANIMEDOC_API_KEY }}

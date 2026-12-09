@@ -29,6 +29,7 @@ if (!isset($pageTitle)) {
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href="index.php">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link" href="profil.php">Profil</a></li>
                 <li class="nav-item"><a class="nav-link" href="section.php?id=anime">Anime</a></li>
                 <li class="nav-item"><a class="nav-link" href="browse.php">Jelajahi</a></li>
                 <li class="nav-item"><a class="nav-link" href="trending.php">Trending</a></li>

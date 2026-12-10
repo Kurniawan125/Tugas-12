@@ -1,8 +1,15 @@
 
 <?php
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+    session_start();
+}
+
 if (!isset($pageTitle)) {
     $pageTitle = 'AnimeCloud';
 }
+
+$isUserLoggedIn = isset($_SESSION['user']) && is_array($_SESSION['user']);
+$menuProfilText = $isUserLoggedIn ? 'Profil' : 'Login';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -37,13 +44,16 @@ if (!isset($pageTitle)) {
         <!-- NAVIGASI -->
         <div class="collapse navbar-collapse" id="menu">
 
+            
             <ul class="navbar-nav ms-auto ac-nav-links">
                 <li class="nav-item">
                     <a class="nav-link" href="index.php">Beranda</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="profil.php">Profil</a>
+                    <a class="nav-link" href="profil.php">
+                        <?= $menuProfilText ?>
+                    </a>
                 </li>
 
                 <li class="nav-item">

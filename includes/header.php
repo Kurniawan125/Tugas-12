@@ -10,6 +10,7 @@ if (!isset($pageTitle)) {
 
 $isUserLoggedIn = isset($_SESSION['user']) && is_array($_SESSION['user']);
 $menuProfilText = $isUserLoggedIn ? 'Profil' : 'Login';
+$currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -43,39 +44,44 @@ $menuProfilText = $isUserLoggedIn ? 'Profil' : 'Login';
 
         <!-- NAVIGASI -->
         <div class="collapse navbar-collapse" id="menu">
-
             
             <ul class="navbar-nav ms-auto ac-nav-links">
                 <li class="nav-item">
-                    <a class="nav-link" href="index.php">Beranda</a>
+                    <a class="nav-link <?= $currentPage === 'index.php' ? 'active' : '' ?>"
+                    href="index.php">Beranda</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="profil.php">
-                        <?= $menuProfilText ?>
-                    </a>
+                    <a class="nav-link <?= $currentPage === 'profil.php' ? 'active' : '' ?>"
+                    href="profil.php"><?= $menuProfilText ?></a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="section.php?id=anime">Anime</a>
+                    <a class="nav-link <?= $currentPage === 'section.php' ? 'active' : '' ?>"
+                    href="section.php?id=anime">Anime</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="browse.php">Jelajahi</a>
+                    <a class="nav-link <?= $currentPage === 'browse.php' ? 'active' : '' ?>"
+                    href="browse.php">Jelajahi</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="trending.php">Trending</a>
+                    <a class="nav-link <?= $currentPage === 'trending.php' ? 'active' : '' ?>"
+                    href="trending.php">Trending</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="playable.php">Bisa Diputar</a>
+                    <a class="nav-link <?= $currentPage === 'playable.php' ? 'active' : '' ?>"
+                    href="playable.php">Bisa Diputar</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="sample.php">Sample</a>
+                    <a class="nav-link <?= $currentPage === 'sample.php' ? 'active' : '' ?>"
+                    href="sample.php">Sample</a>
                 </li>
             </ul>
+
 
             <!-- FORM PENCARIAN -->
             <form action="search.php" method="GET" class="d-flex ac-search">
@@ -96,5 +102,17 @@ $menuProfilText = $isUserLoggedIn ? 'Profil' : 'Login';
         </div>
     </div>
 </nav>
+
+<script>
+    window.addEventListener('scroll', function () {
+        const navbar = document.querySelector('.ac-navbar');
+
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+</script>
 
 <main class="container main-content">

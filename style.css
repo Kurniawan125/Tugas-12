@@ -1,160 +1,376 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    background: #101018;
-    color: #fff;
-    font-family: Arial, sans-serif;
+  background: #101018;
+  color: #fff;
+  font-family: Arial, sans-serif;
 }
 
 .navbar {
-    background: #171722;
-    border-bottom: 1px solid #292938;
+  background: #171722;
+  border-bottom: 1px solid #292938;
 }
 
 .navbar-brand {
-    font-size: 25px;
+  font-size: 25px;
 }
 
 .navbar-brand span {
-    color: #ef4444;
+  color: #ef4444;
 }
 
 .main-content {
-    padding-top: 100px;
-    min-height: 75vh;
+  padding-top: 100px;
+  min-height: 75vh;
 }
 
 .section-title {
-    margin: 35px 0 18px;
-    font-size: 23px;
-    font-weight: bold;
+  margin: 35px 0 18px;
+  font-size: 23px;
+  font-weight: bold;
 }
 
 .hero {
-    min-height: 350px;
-    display: flex;
-    align-items: end;
-    padding: 35px;
-    border-radius: 15px;
-    background: linear-gradient(90deg, #101018, transparent),
-                #292938;
-    background-size: cover;
-    background-position: center;
-    margin-bottom: 35px;
+  min-height: 350px;
+  display: flex;
+  align-items: end;
+  padding: 35px;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #101018, transparent), #292938;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 35px;
 }
 
 .anime-card {
-    background: #1b1b28;
-    border-radius: 10px;
-    overflow: hidden;
-    height: 100%;
-    transition: .2s;
+  background: #1b1b28;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  transition: 0.2s;
 }
 
 .anime-card:hover {
-    transform: translateY(-5px);
+  transform: translateY(-5px);
 }
 
 .anime-card img {
-    width: 100%;
-    height: 260px;
-    object-fit: cover;
-    background: #292938;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: #292938;
 }
 
 .anime-info {
-    padding: 12px;
+  padding: 12px;
 }
 
 .anime-info h6 {
-    font-size: 14px;
-    min-height: 35px;
+  font-size: 14px;
+  min-height: 35px;
 }
 
 .anime-info p {
-    font-size: 12px;
-    color: #aaa;
-    margin-bottom: 8px;
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 8px;
 }
 
 .btn-detail {
-    display: block;
-    text-align: center;
-    background: #dc3545;
-    color: white;
-    padding: 8px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-size: 13px;
+  display: block;
+  text-align: center;
+  background: #dc3545;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
 }
 
 .btn-detail:hover {
-    background: #b92332;
-    color: white;
+  background: #b92332;
+  color: white;
 }
 
 .filter-box {
-    background: #1b1b28;
-    padding: 20px;
-    border-radius: 10px;
-    margin-bottom: 25px;
+  background: #1b1b28;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
 }
 
 .form-control,
 .form-select {
-    background-color: #252536;
-    color: white;
-    border-color: #3c3c50;
+  background-color: #252536;
+  color: white;
+  border-color: #3c3c50;
 }
 
 .form-control:focus,
 .form-select:focus {
-    background-color: #252536;
-    color: white;
+  background-color: #252536;
+  color: white;
 }
 
 .form-control::placeholder {
-    color: #aaa;
+  color: #aaa;
 }
 
 .footer {
-    background: #171722;
-    padding: 30px 0;
-    margin-top: 60px;
-    color: #aaa;
+  background: #171722;
+  padding: 30px 0;
+  margin-top: 60px;
+  color: #aaa;
 }
 
 .detail-cover {
-    width: 100%;
-    max-height: 450px;
-    object-fit: cover;
-    border-radius: 12px;
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 .video-player {
-    width: 100%;
-    max-height: 650px;
-    background: #000;
-    border-radius: 12px;
+  width: 100%;
+  max-height: 650px;
+  background: #000;
+  border-radius: 12px;
 }
 
 .error-box {
-    background: #321d25;
-    border: 1px solid #79313d;
-    color: #ffb8c0;
-    border-radius: 8px;
-    padding: 15px;
+  background: #321d25;
+  border: 1px solid #79313d;
+  color: #ffb8c0;
+  border-radius: 8px;
+  padding: 15px;
 }
 
 @media (max-width: 576px) {
-    .anime-card img {
-        height: 190px;
+  .anime-card img {
+    height: 190px;
+  }
+
+  .hero {
+    min-height: 250px;
+    padding: 20px;
+  }
+}
+
+{
+  .ac-navbar {
+    padding: 10px 0;
+  }
+
+  .ac-nav-links {
+    align-items: stretch;
+    gap: 0;
+    padding-top: 15px;
+  }
+
+  .ac-nav-links .nav-link {
+    padding: 11px 5px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .ac-nav-links .nav-link::after {
+    display: none;
+  }
+
+  .ac-search {
+    margin: 15px 0 5px;
+    width: 100%;
+  }
+
+  .ac-search .form-control {
+    width: 100%;
+  }
+
+  .ac-search .form-control:focus {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================
+   ANIMECLOUD - PREMIUM NAVBAR
+   ========================================== */
+
+.ac-navbar {
+    background: linear-gradient(110deg, #11111b, #171724 55%, #101018);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 14px 0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 1000;
+}
+
+.ac-navbar-container {
+    max-width: 1500px;
+}
+
+/* LOGO */
+.ac-brand {
+    font-size: 29px;
+    font-weight: 800 !important;
+    letter-spacing: -1.5px;
+    margin-right: 30px;
+    white-space: nowrap;
+    color: #fff !important;
+}
+
+.ac-brand span {
+    color: #ff414d;
+}
+
+/* MENU NAVIGASI */
+.ac-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ac-nav-links .nav-link {
+    color: #b8b8c8 !important;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 13px !important;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.ac-nav-links .nav-link:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* PENCARIAN */
+.ac-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 15px;
+}
+
+.ac-search .form-control {
+    width: 190px;
+    height: 42px;
+    background: #222230;
+    color: #fff;
+    border: 1px solid #383849;
+    border-radius: 9px;
+    padding: 0 14px;
+    font-size: 13px;
+    transition: all 0.25s ease;
+}
+
+.ac-search .form-control:focus {
+    width: 205px;
+    background: #252535;
+    border-color: #ff414d;
+    box-shadow: 0 0 0 3px rgba(255, 65, 77, 0.13);
+}
+
+.ac-search .form-control::placeholder {
+    color: #9292a0;
+}
+
+.ac-search-button {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 9px;
+    background: #ff414d;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.ac-search-button:hover {
+    background: #dc303c;
+}
+
+/* TOMBOL MENU MOBILE */
+.ac-toggler {
+    border: 1px solid #444455;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.ac-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 65, 77, 0.2);
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+    .ac-navbar {
+        padding: 12px 0;
     }
 
-    .hero {
-        min-height: 250px;
-        padding: 20px;
+    .ac-navbar .navbar-collapse {
+        padding-top: 15px;
     }
+
+    .ac-nav-links {
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    .ac-nav-links .nav-link {
+        padding: 11px 13px !important;
+    }
+
+    .ac-search {
+        margin: 14px 0 5px;
+        width: 100%;
+    }
+
+    .ac-search .form-control,
+    .ac-search .form-control:focus {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .ac-brand {
+        font-size: 25px;
+    }
+}
+
+
+/* MENU NAVIGASI AKTIF */
+.ac-nav-links .nav-link.active {
+    color: #ffffff !important;
+    background: rgba(239, 68, 68, 0.15);
+}
+
+.ac-nav-links .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+/* Tampilan menu aktif pada mobile */
+@media (max-width: 991px) {
+    .ac-nav-links .nav-link.active {
+        background: rgba(239, 68, 68, 0.15);
+        border-left: 3px solid #ef4444;
+    }
+}
+
+
+/* EFEK NAVBAR SAAT SCROLL */
+.ac-navbar {
+    transition: background 0.3s ease,
+                box-shadow 0.3s ease,
+                backdrop-filter 0.3s ease;
+}
+
+.ac-navbar.scrolled {
+    background: rgba(13, 13, 20, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }

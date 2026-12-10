@@ -1,1 +1,1 @@
-{"version":2,"defects":[],"times":{"FileTypeTest::test_files_exist":0,"FileTypeTest::test_valid_syntax":0.217,"FileTypeTest::test_api_key_not_empty":0,"FileTypeTest::test_valid_json_response":0.002,"FileTypeTest::test_response_code_is_200":0}}
+{"version":2,"defects":[],"times":{"FileTypeTest::test_files_exist":0.001,"FileTypeTest::test_valid_syntax":0.353,"FileTypeTest::test_api_key_not_empty":0,"FileTypeTest::test_valid_json_response":0,"FileTypeTest::test_response_code_is_200":0}}

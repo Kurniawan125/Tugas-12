@@ -3,7 +3,7 @@
 
 define('API_BASE', 'https://api.animedoc.cloud/api/v2/anime/');
 
-define('API_KEY', getenv('ANIMEDOC_API_KEY') ?: '');
+define('API_KEY', getenv('ANIMEDOC_API_KEY') ?: 'ad_live_1QY-GTSzBukLGmTqYDHBZB0Hqy-i4JHTfS7Ufee0Fc8');
 
 function apiRequest($endpoint, $params = [], $method = 'GET')
 {

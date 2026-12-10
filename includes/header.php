@@ -1,3 +1,4 @@
+
 <?php
 if (!isset($pageTitle)) {
     $pageTitle = 'AnimeCloud';
@@ -15,34 +16,73 @@ if (!isset($pageTitle)) {
 </head>
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-    <div class="container">
-        <a class="navbar-brand fw-bold" href="index.php">
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top ac-navbar">
+    <div class="container ac-navbar-container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand fw-bold ac-brand" href="index.php">
             Anime<span>Cloud</span>
         </a>
 
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu">
+        <!-- TOMBOL MENU MOBILE -->
+        <button class="navbar-toggler ac-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Buka navigasi">
             <span class="navbar-toggler-icon"></span>
         </button>
 
+        <!-- NAVIGASI -->
         <div class="collapse navbar-collapse" id="menu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="index.php">Beranda</a></li>
-                <li class="nav-item"><a class="nav-link" href="profil.php">Profil</a></li>
-                <li class="nav-item"><a class="nav-link" href="section.php?id=anime">Anime</a></li>
-                <li class="nav-item"><a class="nav-link" href="browse.php">Jelajahi</a></li>
-                <li class="nav-item"><a class="nav-link" href="trending.php">Trending</a></li>
-                <li class="nav-item"><a class="nav-link" href="playable.php">Bisa Diputar</a></li>
-                <li class="nav-item"><a class="nav-link" href="sample.php">Sample</a></li>
+
+            <ul class="navbar-nav ms-auto ac-nav-links">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.php">Beranda</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="profil.php">Profil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="section.php?id=anime">Anime</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="browse.php">Jelajahi</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="trending.php">Trending</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="playable.php">Bisa Diputar</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="sample.php">Sample</a>
+                </li>
             </ul>
 
-            <form action="search.php" method="GET" class="d-flex ms-lg-3">
-                <input type="search" name="keyword"
-                       class="form-control form-control-sm"
-                       placeholder="Cari anime..." required>
-                <button class="btn btn-danger btn-sm ms-2">Cari</button>
+            <!-- FORM PENCARIAN -->
+            <form action="search.php" method="GET" class="d-flex ac-search">
+                <input
+                    type="search"
+                    name="keyword"
+                    class="form-control"
+                    placeholder="Cari anime..."
+                    aria-label="Cari anime"
+                    required
+                >
+
+                <button type="submit" class="btn btn-danger ac-search-button">
+                    Cari
+                </button>
             </form>
+
         </div>
     </div>
 </nav>
